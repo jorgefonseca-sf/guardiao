@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https://guardiao-contagem.starfinder-br.workers.dev/plano; script-src 'sha256-yWh74gVV9WkqAvch9dgWT0lZbN6Xyv7YL8kx9ijw9hs='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https://guardiao-contagem.starfinder-br.workers.dev/plano; script-src 'sha256-OkJLbi4GB/9uJEqLXepIEuPvQKdpWVqWscRNrRCETu8='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -309,6 +309,8 @@ const titulo = (texto) => {
 linha(margem, y, texto, 16, "F2", COR.petroleo);
 y += 28;
 };
+const ponto = () =>
+por(`${COR.verde} RG 7 w 1 J ${margem + 4} ${altura - y - 8} m ${margem + 4} ${altura - y - 8} l S 0 J`);
 novaFolha();
 paragrafo(margem, util, `Seu plano: ${d.nome}`, 24, "F2", COR.petroleo);
 paragrafo(margem, util, d.textos.folha, 13, "F1", COR.cinza);
@@ -366,7 +368,7 @@ if (d.passos.length) {
 caber(d.passos.reduce((soma, passo) => soma + alturaDe(passo, 13, "F1", util - 20) + 5, 28));
 titulo(d.textos.passos);
 for (const passo of d.passos) {
-por(`${COR.verde} RG 7 w 1 J ${margem + 4} ${altura - y - 8} m ${margem + 4} ${altura - y - 8} l S 0 J`);
+ponto();
 paragrafo(margem + 20, util - 20, passo, 13, "F1", COR.texto);
 y += 5;
 }
@@ -389,6 +391,7 @@ titulo(d.reserva);
 paragrafo(margem, util, d.textos.reserva_explicada, 13, "F1", COR.texto);
 y += 22;
 }
+d.extra?.({ caber, titulo, bloco, ponto, paragrafo, linha, alturaDe, COR, margem, util, pula: (n) => (y += n), topo: () => y });
 paginas.forEach((pagina, i) => {
 const numero = `Folha ${i + 1} de ${paginas.length}`;
 const rodape = (x, texto) =>
