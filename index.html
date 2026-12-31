@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https://guardiao-contagem.starfinder-br.workers.dev/plano; script-src 'sha256-OkJLbi4GB/9uJEqLXepIEuPvQKdpWVqWscRNrRCETu8='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https://guardiao-contagem.starfinder-br.workers.dev/plano; script-src 'sha256-JKMJ9VDG8o4r3JJ44cyku2Y49ezw1UDG/BJ+gMHRTHI='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -368,7 +368,7 @@ if (d.passos.length) {
 caber(d.passos.reduce((soma, passo) => soma + alturaDe(passo, 13, "F1", util - 20) + 5, 28));
 titulo(d.textos.passos);
 for (const passo of d.passos) {
-ponto();
+d.marcar ? quadro(margem, y + 1) : ponto();
 paragrafo(margem + 20, util - 20, passo, 13, "F1", COR.texto);
 y += 5;
 }
