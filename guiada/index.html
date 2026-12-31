@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https://guardiao-contagem.starfinder-br.workers.dev/plano; script-src 'sha256-u9Lwa5b5yvMuX1c1m9yX9yHODXLDky4Zn5pLZ277dCA='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https://guardiao-contagem.starfinder-br.workers.dev/plano; script-src 'sha256-QX7cok61LD8BMpOQDRLi9MoJKW3I5vV1nTPABrb2tEY='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -995,7 +995,7 @@ if (a.startsWith("Pergunte lá se você tem direito")) return [];
 return [a.replace("para os acordos", "para o acordo")];
 });
 if (atrasado() && fixa()) passos.unshift(T.guiada.dia_de_pagar.replace("{dia}", respostas.dia));
-if (atrasado()) passos.push(T.guiada.sem_resposta);
+if (atrasado() && !passos.includes(T.guiada.sem_resposta)) passos.push(T.guiada.sem_resposta);
 if (semRenda()) passos.unshift(T.guiada.bico, T.guiada.seguro);
 if (quitou() && plano.reserva > 0) passos.unshift(...primeiraMeta(plano), ...(plano.reserva * 100 === valor("renda") * 8 ? [T.guiada.de_cada] : []));
 T.trilhas["Trilha D"] = plano.naoCabe || atrasado() ? T.guiada.plano_banco : T.guiada.plano_acordo;
