@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https://guardiao-contagem.starfinder-br.workers.dev/plano https://guardiao-contagem.starfinder-br.workers.dev/uso; script-src 'sha256-bG0qrLdD/+vRtKZDMfQIodZcZSf4s4nmFaC6nLW02i8='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https://guardiao-contagem.starfinder-br.workers.dev/plano https://guardiao-contagem.starfinder-br.workers.dev/uso; script-src 'sha256-DRN+vJBoN8S+Qe+SO4lJte1Ea1rqGakxCexktqUrO0U='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -410,7 +410,7 @@ fonte("Helvetica"),
 fonte("Helvetica-Bold"),
 `<</Title(${noPdf(`Guardião Pós-Acordo - Seu plano: ${d.nome}`)})>>`,
 ];
-const toque = `/Annots[<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect[${margem} 48 ${margem + util} 82]/A<</S/URI/URI(https://${d.textos.refaca.split(" ").at(-1)})>>>>]`;
+const toque = `/Annots[<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect[${margem} 48 ${margem + util} 82]/A<</S/URI/URI(https://${d.textos.refaca.split(" ").at(-1)}/?c=indicacao)>>>>]`;
 paginas.forEach((pagina, i) => {
 const conteudo = pagina.join("\n");
 objetos.push(
@@ -553,7 +553,7 @@ return (
 );
 }
 if (typeof module !== "undefined") module.exports = { lembretes, porParcela, esteMes, gerarAgenda, dataIcs };
-const CANAIS = ["itau", "procon"];
+const CANAIS = ["itau", "procon", "indicacao"];
 function canalDoLink(busca) {
 const canal = new URLSearchParams(busca).get("c");
 return CANAIS.includes(canal) ? canal : "direto";
@@ -1129,7 +1129,7 @@ f.pula(4);
 const recado = () => {
 const [titulo, parcelas, passos, convite] = T.guiada.recado;
 const marque = tela.querySelector(".agendar") ? parcelas : passos;
-const endereco = `https://${T.folha.refaca.split(" ").at(-1)}`;
+const endereco = `https://${T.folha.refaca.split(" ").at(-1)}/?c=indicacao`;
 return [titulo, planoAtual.acoes[0], marque, `${convite} ${endereco}`, T.guiada.golpe].join("\n\n");
 };
 const linkDoRecado = () => `https://wa.me/?text=${encodeURIComponent(recado())}`;
